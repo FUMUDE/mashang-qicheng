@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="码上启程是面向编程新手的学习平台导航与常用命令速查站，收录学习网站、Git、Linux、Python、C/C++、Java 和 SQL 命令。"
+    />
+    <meta name="theme-color" content="#f7f8fa" />
+    <meta property="og:title" content="码上启程 · 新手编程工具导航" />
+    <meta
+      property="og:description"
+      content="面向编程新手的工具导航，收录学习平台、常用命令速查和四阶段学习路线。"
+    />
+    <meta property="og:type" content="website" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+    <title>码上启程 · 新手编程工具导航</title>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main-content">跳到主要内容</a>
+    <div class="scroll-progress" aria-hidden="true"><i id="scrollProgressBar"></i></div>
+
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="码上启程，返回顶部">
+          <span class="brand-mark" aria-hidden="true">
+            <i class="brand-chevron"></i>
+            <i class="brand-cursor"></i>
+          </span>
+          <span class="brand-copy">
+            <strong>码上启程</strong>
+            <small>DEV START</small>
+          </span>
+        </a>
+
+        <nav class="desktop-nav" aria-label="主导航">
+          <a href="#platforms" data-nav="platforms">学习平台</a>
+          <a href="#commands" data-nav="commands">命令速查</a>
+          <a href="#roadmap" data-nav="roadmap">学习路线</a>
+        </nav>
+
+        <div class="header-actions">
+          <button class="favorite-entry" id="favoriteEntry" type="button" aria-label="打开我的收藏">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m12 3 2.78 5.63 6.22.9-4.5 4.39 1.06 6.2L12 17.2l-5.56 2.92 1.06-6.2L3 9.53l6.22-.9L12 3Z" />
+            </svg>
+            <span>收藏</span>
+            <b id="favoriteCount">0</b>
+          </button>
+          <button class="icon-button" id="themeToggle" type="button" aria-label="切换到深色模式" title="切换深浅主题">
+            <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20.5 15.2A8.8 8.8 0 0 1 8.8 3.5 8.9 8.9 0 1 0 20.5 15.2Z" />
+            </svg>
+            <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42" />
+            </svg>
+          </button>
+          <button class="icon-button mobile-menu-button" id="mobileMenuButton" type="button" aria-label="打开导航菜单" aria-expanded="false">
+            <span class="menu-lines" aria-hidden="true"><i></i><i></i><i></i></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-panel" id="mobilePanel">
+        <nav aria-label="移动端导航">
+          <a href="#platforms"><span>01</span>学习平台</a>
+          <a href="#commands"><span>02</span>命令速查</a>
+          <a href="#roadmap"><span>03</span>学习路线</a>
+          <button type="button" id="mobileFavorites"><span>★</span>我的收藏</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1 id="hero-title">编程新手工具导航</h1>
+
+            <div class="global-search" id="globalSearchWrap">
+              <div class="global-search__box">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="m20 20-4-4" />
+                </svg>
+                <label class="sr-only" for="globalSearch">搜索平台、语言或命令</label>
+                <input
+                  id="globalSearch"
+                  type="search"
+                  placeholder="搜索平台、语言或命令，如 Git、Python…"
+                  autocomplete="off"
+                  aria-controls="searchResults"
+                  aria-expanded="false"
+                />
+                <kbd>Ctrl K</kbd>
+              </div>
+              <div class="search-results" id="searchResults" role="listbox" aria-label="全站搜索结果" hidden></div>
+              <p class="search-hint">热门搜索：<button type="button" data-search="Python">Python</button><button type="button" data-search="前端">前端</button><button type="button" data-search="Git">Git</button><button type="button" data-search="SQL">SQL</button></p>
+            </div>
+
+            <div class="hero-links">
+              <a class="button button--primary" href="#platforms">浏览学习平台</a>
+              <a class="button button--primary" href="#commands">打开命令速查</a>
+              <a class="button button--primary" href="#roadmap">查看学习路线</a>
+            </div>
+
+            <dl class="hero-stats" aria-label="站点资源统计">
+              <div>
+                <dt>精选平台</dt>
+                <dd><strong id="platformStat">25</strong><span>个</span></dd>
+              </div>
+              <div>
+                <dt>常用命令</dt>
+                <dd><strong id="commandStat">46</strong><span>条</span></dd>
+              </div>
+              <div>
+                <dt>学习路线</dt>
+                <dd><strong id="roadmapStat">4</strong><span>阶段</span></dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
+
+      <section class="section platforms-section reveal" id="platforms" aria-labelledby="platforms-title">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <h2 id="platforms-title"><span class="section-number">01</span>学习平台</h2>
+            </div>
+          </div>
+
+          <div class="platform-controls">
+            <div class="section-search">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+              <label class="sr-only" for="platformSearch">搜索学习平台</label>
+              <input id="platformSearch" type="search" placeholder="搜索平台名称、方向或特点…" autocomplete="off" />
+              <button id="clearPlatformSearch" type="button" aria-label="清空平台搜索" hidden>×</button>
+            </div>
+            <p class="result-count" id="platformCount" aria-live="polite"></p>
+          </div>
+
+          <div class="filter-row" id="platformFilters" role="group" aria-label="按学习方向筛选"></div>
+
+          <div class="platform-grid" id="platformGrid" aria-live="polite"></div>
+          <button class="platform-more" id="platformMore" type="button" hidden>展开更多平台</button>
+
+          <div class="empty-state" id="platformEmpty" hidden>
+            <span>?</span>
+            <strong>暂时没有找到相关平台</strong>
+            <p>换一个更短的关键词，或者清除筛选条件再看看。</p>
+            <button type="button" id="resetPlatformFilters">重置筛选</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="section commands-section reveal" id="commands" aria-labelledby="commands-title">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <h2 id="commands-title"><span class="section-number">02</span>命令速查</h2>
+            </div>
+          </div>
+
+          <div class="command-layout">
+            <aside class="command-sidebar">
+              <div class="command-side-block">
+                <p>选择命令分类</p>
+                <div class="command-tabs" id="commandCategories" role="tablist" aria-label="命令分类"></div>
+              </div>
+              <div class="command-tip">
+                <span>新手提示</span>
+                <p>命令中的 <code>main</code>、<code>temp</code> 等名称可以换成你自己的文件名或目录名。</p>
+              </div>
+              <div class="command-shortcut">
+                <kbd>/</kbd>
+                <span>按斜杠键快速定位命令搜索</span>
+              </div>
+            </aside>
+
+            <div class="command-main">
+              <div class="command-toolbar">
+                <div class="section-search">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" /><path d="m20 20-4-4" /></svg>
+                  <label class="sr-only" for="commandSearch">搜索常用命令</label>
+                  <input id="commandSearch" type="search" placeholder="搜索命令或用途，例如：提交、分支、环境…" autocomplete="off" />
+                  <button id="clearCommandSearch" type="button" aria-label="清空命令搜索" hidden>×</button>
+                </div>
+                <p class="result-count" id="commandCount" aria-live="polite"></p>
+              </div>
+
+              <div class="command-list" id="commandList" aria-live="polite"></div>
+
+              <div class="command-empty" id="commandEmpty" hidden>
+                <strong>没有匹配的命令</strong>
+                <p>试试搜索“提交”“安装”或切换分类。</p>
+                <button type="button" id="resetCommandFilters">重置命令筛选</button>
+              </div>
+
+              <button class="command-more" id="commandMore" type="button" hidden>展开更多命令</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section roadmap-section reveal" id="roadmap" aria-labelledby="roadmap-title">
+        <div class="container">
+          <div class="section-heading">
+            <div>
+              <h2 id="roadmap-title"><span class="section-number">03</span>学习路线</h2>
+            </div>
+          </div>
+
+          <div class="roadmap-progress">
+            <div class="roadmap-progress__copy">
+              <span>我的起步进度</span>
+              <strong id="roadmapProgressText">0 / 4 阶段已完成</strong>
+            </div>
+            <div class="roadmap-progress__bar" role="progressbar" aria-label="学习路线进度" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0">
+              <i id="roadmapProgressBar"></i>
+            </div>
+            <span class="roadmap-progress__percent" id="roadmapProgressPercent">0%</span>
+          </div>
+
+          <div class="roadmap-grid" id="roadmapList"></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="#top">
+            <span class="brand-mark" aria-hidden="true">
+              <i class="brand-chevron"></i>
+              <i class="brand-cursor"></i>
+            </span>
+            <span class="brand-copy">
+              <strong>码上启程</strong>
+              <small>DEV START</small>
+            </span>
+          </a>
+          <p>学习平台 · 命令速查 · 学习路线</p>
+        </div>
+        <div class="footer-links" aria-label="页脚导航">
+          <a href="#platforms">学习平台</a>
+          <a href="#commands">命令速查</a>
+          <a href="#roadmap">学习路线</a>
+          <button type="button" id="footerFavorites">我的收藏</button>
+        </div>
+        <div class="footer-tech">
+          <span>HTML5</span>
+          <span>CSS3</span>
+          <span>原生 JavaScript</span>
+          <span>LocalStorage</span>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <span>© 2026 码上启程 · 前端课程大作业</span>
+        <span>保持好奇，动手写起来。</span>
+      </div>
+    </footer>
+
+    <button class="back-top" id="backTop" type="button" aria-label="返回顶部">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" /></svg>
+    </button>
+
+    <div class="drawer-layer" id="favoritesLayer" hidden>
+      <button class="drawer-backdrop" id="favoritesBackdrop" type="button" aria-label="关闭收藏面板"></button>
+      <aside class="favorites-drawer" role="dialog" aria-modal="true" aria-labelledby="favoritesTitle">
+        <header class="drawer-header">
+          <div>
+            <p>MY COLLECTION</p>
+            <h2 id="favoritesTitle">我的收藏</h2>
+          </div>
+          <button class="drawer-close" id="favoritesClose" type="button" aria-label="关闭收藏面板">×</button>
+        </header>
+        <div class="drawer-body" id="favoritesList"></div>
+        <footer class="drawer-footer">
+          <span>收藏只保存在当前浏览器，不会上传服务器。</span>
+        </footer>
+      </aside>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">
+      <span class="toast__dot">✓</span>
+      <span id="toastText"></span>
+    </div>
+
+    <noscript>
+      <div class="noscript">此页面需要启用 JavaScript 才能使用平台筛选、命令复制、收藏和学习路线功能。</div>
+    </noscript>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

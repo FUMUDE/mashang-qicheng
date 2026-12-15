@@ -1,0 +1,15 @@
+{
+  "name": "mashang-qicheng",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "码上启程：面向编程新手的学习平台导航与常用命令速查站",
+  "scripts": {
+    "preview": "python -m http.server 4173 --bind 127.0.0.1",
+    "test": "node --test tests/data.test.mjs",
+    "check": "node scripts/check.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.56.1"
+  }
+}
